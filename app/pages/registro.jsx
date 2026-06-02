@@ -57,6 +57,15 @@ export default function Registro({ navigation }) {
                 </Text>
             </TouchableOpacity>
 
+            <TouchableOpacity
+                style={styles.botaoVoltar}
+                onPress={() => navigation.navigate('Login')}
+            >
+                <Text style={styles.textoVoltar}>
+                    Voltar para o Login
+                </Text>
+            </TouchableOpacity>
+
         </View>
 
     );
@@ -108,5 +117,17 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: 'bold',
     },
+
+    botaoVoltar: {
+        marginTop: 15,
+        alignItems: 'center',
+    },
+
+    textoVoltar: {
+        color: '#00E5FF',
+        fontSize: 16,
+        fontWeight: 'bold',
+    },
+    
 
 });

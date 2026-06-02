@@ -3,13 +3,15 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import IonIcons from '@expo/vector-icons/Ionicons';
 
-//páginas
+// páginas
 import Login from '../pages/login';
-import Atendimentos from '../pages/atendimentos'
-import Profissionais from '../pages/profissionais';
+import Favoritos from '../pages/favoritos';
+import Musicas from '../pages/musicas';
 import Registro from '../pages/registro';
+import Player from '../pages/player';
+import Inicio from '../pages/inicio';
 
-//navegadores
+// navegadores
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 const Draw = createDrawerNavigator();
@@ -19,66 +21,138 @@ function Tabs() {
         <Tab.Navigator
             screenOptions={({ route }) => ({
                 headerShown: true,
-                tabBarActiveTintColor: '#FF914D',
+                tabBarActiveTintColor: '#00E5FF',
                 tabBarInactiveTintColor: '#777',
+                tabBarStyle: {
+                    backgroundColor: '#121212',
+                },
+
                 tabBarIcon: ({ color, size, focused }) => {
                     let iconName = 'ellipse-outline';
 
-                    if (route.name === 'Atendimentos') {
-                        iconName = focused ? 'calendar' : 'calendar-outline';
+                    if (route.name === 'Favoritos') {
+                        iconName = focused
+                            ? 'heart'
+                            : 'heart-outline';
                     }
 
-                    if (route.name === 'Profissionais') {
-                        iconName = focused ? 'people' : 'people-outline';
+                    if (route.name === 'Músicas') {
+                        iconName = focused
+                            ? 'musical-notes'
+                            : 'musical-notes-outline';
                     }
 
-                    return <IonIcons name={iconName} size={size} color={color} />;
+                    return (
+                        <IonIcons
+                            name={iconName}
+                            size={size}
+                            color={color}
+                        />
+                    );
                 },
             })}
         >
-            <Tab.Screen name='Atendimentos' component={Atendimentos}/>
-            <Tab.Screen name='Profissionais' component={Profissionais}/>
+            <Tab.Screen
+                name="Favoritos"
+                component={Favoritos}
+            />
+
+            <Tab.Screen
+                name="Músicas"
+                component={Musicas}
+            />
         </Tab.Navigator>
-    )
+    );
 }
+
 function MenuSuperior() {
     return (
         <Draw.Navigator
             screenOptions={({ route }) => ({
                 headerShown: true,
-                drawerActiveTintColor: '#FF914D',
+                drawerActiveTintColor: '#00E5FF',
                 drawerInactiveTintColor: '#777',
+
                 drawerIcon: ({ color, size, focused }) => {
                     let iconName = 'ellipse-outline';
-                    if(route.name === "Início"){
-                        iconName = focused ? 'paw' : 'paw-outline';
+
+                    if (route.name === 'Início') {
+                        iconName = focused
+                            ? 'home'
+                            : 'home-outline';
                     }
 
-                    if (route.name === 'Atendimentos') {
-                        iconName = focused ? 'calendar' : 'calendar-outline';
+                    if (route.name === 'Favoritos') {
+                        iconName = focused
+                            ? 'heart'
+                            : 'heart-outline';
                     }
 
-                    if (route.name === 'Profissionais') {
-                        iconName = focused ? 'people' : 'people-outline';
+                    if (route.name === 'Músicas') {
+                        iconName = focused
+                            ? 'musical-notes'
+                            : 'musical-notes-outline';
                     }
 
-                    return <IonIcons name={iconName} size={size} color={color} />;
+                    if (route.name === 'Tocando Agora') {
+                        iconName = focused
+                            ? 'play-circle'
+                            : 'play-circle-outline';
+                    }
+
+                    return (
+                        <IonIcons
+                            name={iconName}
+                            size={size}
+                            color={color}
+                        />
+                    );
                 },
             })}
         >
-            <Draw.Screen name='Início' component={Tabs}/>
-            <Draw.Screen name='Atendimentos' component={Atendimentos}/>
-            <Draw.Screen name='Profissionais' component={Profissionais}/>
+            <Draw.Screen
+                name="Início"
+                component={Inicio}
+            />
+
+            <Draw.Screen
+                name="Favoritos"
+                component={Favoritos}
+            />
+
+            <Draw.Screen
+                name="Músicas"
+                component={Musicas}
+            />
+
+            <Draw.Screen
+                name="Tocando Agora"
+                component={Player}
+            />
         </Draw.Navigator>
-    )
+    );
 }
 
-export default function Rotas(){
-    return(
+export default function Rotas() {
+    return (
         <Stack.Navigator>
-            <Stack.Screen name='Login' component={Login} options={{headerShown: false}}/>
-            <Stack.Screen name='Registro' component={Registro} options={{headerShown: false}}/>
-            <Stack.Screen name='Principal' component={MenuSuperior} options={{headerShown: false}}/>
+            <Stack.Screen
+                name="Login"
+                component={Login}
+                options={{ headerShown: false }}
+            />
+
+            <Stack.Screen
+                name="Registro"
+                component={Registro}
+                options={{ headerShown: false }}
+            />
+
+            <Stack.Screen
+                name="Principal"
+                component={MenuSuperior}
+                options={{ headerShown: false }}
+            />
         </Stack.Navigator>
-    )
+    );
 }

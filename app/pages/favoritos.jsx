@@ -1,31 +1,30 @@
 import { View, Text, StyleSheet, FlatList } from "react-native";
-import { atendimentos } from "../dados/profissionais";
+import { favoritos } from '../dados/favoritos';
 
 export default function Atendimentos() {
-
     return (
         <View style={styles.container}>
 
             <Text style={styles.titulo}>
-                Atendimentos
+                🎵 Músicas Favoritas
             </Text>
 
             <FlatList
                 style={styles.flatList}
-                data={atendimentos}
+                data={favoritos}
                 keyExtractor={(item) => item.id}
                 renderItem={({ item }) => (
                     <View style={styles.card}>
-                        <Text style={styles.pet}>
-                            {item.pet}
+                        <Text style={styles.nome}>
+                            {item.Nome}
                         </Text>
 
-                        <Text style={styles.servico}>
-                            {item.servico}
+                        <Text style={styles.cantor}>
+                            🎤 {item.Cantor}
                         </Text>
 
-                        <Text style={styles.horario}>
-                            {item.horario}
+                        <Text style={styles.sobre}>
+                            {item.Sobre}
                         </Text>
                     </View>
                 )}
@@ -39,14 +38,14 @@ const styles = StyleSheet.create({
 
     container: {
         flex: 1,
-        backgroundColor: '#f5f7fa',
+        backgroundColor: '#121212',
         paddingTop: 20,
     },
 
     titulo: {
         fontSize: 28,
         fontWeight: 'bold',
-        color: '#1e293b',
+        color: '#00E5FF',
         textAlign: 'center',
         marginBottom: 20,
         marginTop: 10,
@@ -57,40 +56,30 @@ const styles = StyleSheet.create({
     },
 
     card: {
-        backgroundColor: '#fff',
+        backgroundColor: '#1E1E1E',
         borderRadius: 16,
         padding: 16,
         marginBottom: 12,
-        shadowColor: '#000',
-        shadowOffset: {
-            width: 0,
-            height: 2
-        },
-        shadowOpacity: 0.05,
-        shadowRadius: 6,
-        elevation: 3,
-        borderWidth: 1,
-        borderColor: '#e2e8f0',
+        borderLeftWidth: 5,
+        borderLeftColor: '#7B2CBF',
     },
 
-    pet: {
+    nome: {
         fontSize: 18,
-        fontWeight: '600',
-        color: '#0f172a',
+        fontWeight: 'bold',
+        color: '#FFFFFF',
         marginBottom: 6,
     },
 
-    servico: {
-        fontSize: 14,
-        color: '#8c4c8b',
-        marginBottom: 4,
+    cantor: {
+        fontSize: 15,
+        color: '#00E5FF',
+        marginBottom: 8,
     },
 
-    horario: {
+    sobre: {
         fontSize: 14,
-        color: '#370935',
-        fontWeight: '500',
-        marginTop: 2,
+        color: '#B0B0B0',
     },
 
 });

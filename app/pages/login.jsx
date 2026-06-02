@@ -16,23 +16,25 @@ export default function Login({ navigation }) {
         <View style={styles.container}>
 
             <Text style={styles.titulo}>
-                Bem Vindo ao Sesi Pet
+                🎵 Melodify
             </Text>
 
             <Text style={styles.subtitulo}>
-                Insira seus dados
+                Insira seus dados para efetuar o login e ter acesso ao universo da música
             </Text>
 
             <TextInput
                 style={styles.input}
-                placeholder='Insira seu e-mail'
+                placeholder="Insira seu email"
+                placeholderTextColor="#888"
                 value={email}
                 onChangeText={setEmail}
             />
 
             <TextInput
                 style={styles.input}
-                placeholder='*****'
+                placeholder="*****"
+                placeholderTextColor="#888"
                 value={senha}
                 onChangeText={setSenha}
                 secureTextEntry
@@ -52,7 +54,7 @@ export default function Login({ navigation }) {
                 onPress={() => navigation.navigate('Registro')}
             >
                 <Text style={styles.textoCadastro}>
-                    Cadastrar
+                    Criar Conta
                 </Text>
             </TouchableOpacity>
 
@@ -65,56 +67,59 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         padding: 24,
-        backgroundColor: '#f5f7fa',
+        backgroundColor: '#121212',
     },
 
     titulo: {
-        fontSize: 30,
+        fontSize: 36,
         fontWeight: 'bold',
-        color: '#1e293b',
+        color: '#00E5FF',
         textAlign: 'center',
         marginBottom: 10,
     },
 
     subtitulo: {
         fontSize: 16,
-        color: '#64748b',
+        color: '#B0B0B0',
         textAlign: 'center',
-        marginBottom: 30,
+        marginBottom: 35,
+        lineHeight: 22,
     },
 
     input: {
-        backgroundColor: '#fff',
+        backgroundColor: '#1E1E1E',
         borderWidth: 1,
-        borderColor: '#cbd5e1',
-        borderRadius: 12,
-        padding: 14,
+        borderColor: '#7B2CBF',
+        borderRadius: 15,
+        padding: 15,
         marginBottom: 16,
         fontSize: 16,
+        color: '#FFF',
     },
 
     botao: {
-        backgroundColor: '#401d50',
-        padding: 15,
-        borderRadius: 12,
+        backgroundColor: '#7B2CBF',
+        padding: 16,
+        borderRadius: 15,
         alignItems: 'center',
         marginTop: 10,
+        elevation: 8,
     },
 
     textoBotao: {
-        color: '#fff',
-        fontSize: 16,
+        color: '#FFF',
+        fontSize: 17,
         fontWeight: 'bold',
     },
 
     botaoCadastro: {
-        marginTop: 18,
+        marginTop: 20,
         alignItems: 'center',
     },
 
     textoCadastro: {
-        color: '#ac4dff',
-        fontSize: 15,
-        fontWeight: '600',
+        color: '#00E5FF',
+        fontSize: 16,
+        fontWeight: 'bold',
     },
 });
